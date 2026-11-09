@@ -1,0 +1,43 @@
+{
+  "C:\\Comp Science Degree\\CryptoAndBC\\contracts\\Counter.sol": {
+    "jobHash": "solc-0_8_34-2d286a3c8fe87a4db20fbee59d2fbff6b37b96b6",
+    "isolated": true,
+    "compilerType": "solc",
+    "artifactPaths": [
+      "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\contracts\\Counter.sol\\Counter.json"
+    ],
+    "buildInfoPath": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\build-info\\solc-0_8_34-2d286a3c8fe87a4db20fbee59d2fbff6b37b96b6.json",
+    "buildInfoOutputPath": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\build-info\\solc-0_8_34-2d286a3c8fe87a4db20fbee59d2fbff6b37b96b6.output.json",
+    "typeFilePath": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\contracts\\Counter.sol\\artifacts.d.ts",
+    "wasm": false,
+    "artifactsDirectory": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts",
+    "emitsTypeDeclarations": true
+  },
+  "C:\\Comp Science Degree\\CryptoAndBC\\contracts\\Counter.t.sol": {
+    "jobHash": "solc-0_8_34-be3d778d3365cac846919cfa15fc94a240d5fa8b",
+    "isolated": false,
+    "compilerType": "solc",
+    "artifactPaths": [
+      "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\contracts\\Counter.t.sol\\CounterTest.json"
+    ],
+    "buildInfoPath": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\build-info\\solc-0_8_34-1431cbc432278ece482db171b79990cf09ab9138.json",
+    "buildInfoOutputPath": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\build-info\\solc-0_8_34-1431cbc432278ece482db171b79990cf09ab9138.output.json",
+    "wasm": false,
+    "artifactsDirectory": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts",
+    "emitsTypeDeclarations": false
+  },
+  "C:\\Comp Science Degree\\CryptoAndBC\\contracts\\Greeter.sol": {
+    "jobHash": "solc-0_8_34-3d76138288b3d777f99028f1a98d73150d3e9b5b",
+    "isolated": true,
+    "compilerType": "solc",
+    "artifactPaths": [
+      "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\contracts\\Greeter.sol\\Greeter.json"
+    ],
+    "buildInfoPath": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\build-info\\solc-0_8_34-3d76138288b3d777f99028f1a98d73150d3e9b5b.json",
+    "buildInfoOutputPath": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\build-info\\solc-0_8_34-3d76138288b3d777f99028f1a98d73150d3e9b5b.output.json",
+    "typeFilePath": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts\\contracts\\Greeter.sol\\artifacts.d.ts",
+    "wasm": false,
+    "artifactsDirectory": "C:\\Comp Science Degree\\CryptoAndBC\\artifacts",
+    "emitsTypeDeclarations": true
+  }
+}

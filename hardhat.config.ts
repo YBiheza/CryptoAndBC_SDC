@@ -2,25 +2,32 @@ import hardhatToolboxViemPlugin from "@nomicfoundation/hardhat-toolbox-viem";
 import { configVariable, defineConfig } from "hardhat/config";
 //import "@nomicfoundation/hardhat-toolbox-viem";
 //import { defineConfig } from "hardhat/config";
+import hardhatUpgrades from "@openzeppelin/hardhat-upgrades/viem";
 
 export default defineConfig({
-  plugins: [hardhatToolboxViemPlugin],
+  plugins: [hardhatToolboxViemPlugin, hardhatUpgrades],
   solidity: {
-    profiles: {
-      default: {
-        version: "0.8.34",
+  profiles: {
+    default: {
+      version: "0.8.34",
+      settings: {
+        optimizer: {
+          enabled: true,
+          runs: 200,
+        },
       },
-      production: {
-        version: "0.8.34",
-        settings: {
-          optimizer: {
-            enabled: true,
-            runs: 200,
-          },
+    },
+    production: {
+      version: "0.8.34",
+      settings: {
+        optimizer: {
+          enabled: true,
+          runs: 200,
         },
       },
     },
   },
+},
   networks: {
     hardhatMainnet: {
       type: "edr-simulated",
@@ -29,6 +36,12 @@ export default defineConfig({
     hardhatOp: {
       type: "edr-simulated",
       chainType: "op",
+    },
+    localhost: {
+      type: "http",
+      chainType: "l1",
+      url: "http://127.0.0.1:8545",
+      accounts: "remote",
     },
     sepolia: {
       type: "http",

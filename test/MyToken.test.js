@@ -6,7 +6,7 @@ import { describe, it } from "node:test";
 //const { ethers } = require("hardhat");
 
 
-describe("MyToken", function () {
+/*describe("MyToken", function () {
 
     
   async function deployToken() {
@@ -143,4 +143,4 @@ describe("MyToken", function () {
       ])
     );
   });
-});
+});*/

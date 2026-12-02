@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+/*import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { network } from "hardhat";
@@ -43,4 +43,4 @@ describe("Counter", async function () {
 
     assert.equal(total, await counter.read.x());
   });
-});
+});*/

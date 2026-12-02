@@ -59,12 +59,12 @@ To deploy the contract to Sepolia, the following commands can be used:
 
 ```bash
 npx hardhat compile
-npx hardhat run <path-to-MultiSigDeploy.js> --network sepolia --build-profile production
+npx hardhat run scripts/MultiSigDeploy.js --network sepolia --build-profile production!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ```
 
 **Interacting with the contract**
 
-After deployment, the owners can interact with the contract using its address and ABI (Application Binary Interface).
+After deployment, the owners can interact with the contract using its address
 
 They can call the contract's main functions:
 
@@ -76,3 +76,39 @@ They can call the contract's main functions:
 Each operation that changes the contract's state requires a blockchain transaction and a gas fee.
 
 The contract also emits events that make it possible to track important actions, such as transaction submissions, confirmations, revocations, and executions.
+
+### 3. Security considerations and potential vulnerabilities you addressed
+
+**Multi-signature protection**
+
+The 2-of-3 multi-signature mechanism reduces the risk associated with a single compromised or lost private key. A transaction cannot be executed with only one owner's approval. At least two out of three owners must confirm it. This also allows the wallet to remain operational if one owner loses access to their key.
+
+However, the mechanism does not protect the wallet if two owner keys are compromised.
+
+**Access control**
+
+The contract uses access control checks to ensure that only registered owners can perform wallet operations. This prevents unauthorized users from submitting transaction proposals, confirming transactions, or revoking confirmations.
+
+**Prevention of Duplicate Confirmations**
+
+The contract prevents an owner from confirming the same transaction more than once. If an owner has already confirmed a proposal, another confirmation from the same owner is rejected.
+
+This prevents the confirmation count from being artificially increased and ensures that the required approval threshold is reached through confirmations from different owners.
+
+**Transaction State Validation**
+
+The contract checks the state of each transaction before performing an operation. It verifies that a transaction exists and has not already been executed before allowing further confirmations or execution.
+
+It also prevents owners from revoking confirmations after a transaction has been executed. These checks help maintain the correct transaction state and prevent invalid or repeated operations.
+
+**Protection Against Re-entrancy**
+
+Before making an external call to execute a transaction, the contract marks it as executed by setting executed = true.
+
+This is important because an external call may interact with another contract, which could potentially attempt to call back into the wallet. Updating the transaction state before the external call helps prevent the same transaction from being executed again during such an interaction.
+
+**Confirmation Revocation**
+
+The contract allows an owner to revoke their confirmation before a transaction is executed. This provides flexibility if an owner changes their mind or notices a potential problem with a proposal.
+
+The contract checks that the owner has previously confirmed the transaction and that it has not yet been executed. The confirmation count is then decreased accordingly.

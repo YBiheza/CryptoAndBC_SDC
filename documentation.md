@@ -59,7 +59,9 @@ To deploy the contract to Sepolia, the following commands can be used:
 
 ```bash
 npx hardhat compile
-npx hardhat run scripts/MultiSigDeploy.js --network sepolia --build-profile production!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+npx hardhat test
+npx hardhat run scripts/MultiSigDeploy.js --network sepolia
+npx hardhat verify --network sepolia --constructor-args-path constructor-args.js 0xd4f9084a7b4b3a56b62d99d2643d52314f04848a
 ```
 
 **Interacting with the contract**
